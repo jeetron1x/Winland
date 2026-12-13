@@ -57,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload }) => {
         <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
         <span className="text-secondary font-medium">Windows 10 (2004+) & Windows 11</span>
         <span className="text-border-strong">|</span>
-        <span className="text-primary font-mono">v1.0.0 x64 ReadyToRun</span>
+        <span className="text-primary font-mono">v1.1.0 x64 ReadyToRun</span>
       </div>
 
       {/* Main Headline */}
@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload }) => {
         >
           <WindowsIcon className="w-5 h-5" />
           <span>Download Winland Installer</span>
-          <span className="text-caption font-mono text-neutral/70 px-2 py-0.5 rounded-full bg-neutral/10">v1.0.0</span>
+          <span className="text-caption font-mono text-neutral/70 px-2 py-0.5 rounded-full bg-neutral/10">v1.1.0</span>
         </button>
 
         <a

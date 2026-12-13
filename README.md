@@ -18,26 +18,25 @@
 ### ✨ Highlights
 
 - **🏝️ Ultra-Fluid Dynamic Island:**
-  - Sub-millisecond native spring animations and micro-interactions.
-  - Interactive notification hub, quick settings, device status, and clipboard history.
-  - Custom surface materials: Glass, Translucent, Opaque, and adaptive dynamic Album Cover.
-- **🎵 Real-Time Music Player & Visualizer:**
-  - Direct integration with Spotify, Apple Music, YouTube Music, Chrome, and [Lyriic](https://github.com/jeetron1x/lyriic).
-  - 64-band WASAPI spectrum visualizer synced to your audio output.
-  - Dynamic palette extraction: island surfaces and scrubbers adapt smoothly to the current track's artwork.
-  - Interactive seeker and timeline scrubber.
+  - Smooth damped spring physics, interactive frosted pill toolbar, and minimal monochrome aesthetic.
+  - Non-blocking Glassmorphic themes (`Liquid glass`, `Frosted glass`, `Clear glass`, `Pure glass`, `Full glass`, `Smoke glass`), `Pure black`, and `Album cover` surface presets.
+  - Interactive **Companion Pets** (Cat, Dog, Bunny) beside the Pin icon — playful reactions on click/hover when idle and beat-synced dancing during music playback.
+  - Beat-synced **Underglow** toggleable in Settings, strictly isolated on system alerts so battery/device HUDs keep your chosen theme.
+- **🔋 Live Hardware & Connection HUDs:**
+  - Animated pop-up island alerts for **Charging / Unplugged**, **Low & Critical Battery (≤20% / ≤10%)**, **Bluetooth** connect/disconnect, **Headset / Audio Output** plug/unplug, **USB drives**, **Wi-Fi**, **Volume OSD**, **Caps/Num Lock**, and **Downloads**, with instant preview buttons in Settings.
+- **🎵 Real-Time Music Player, Lyrics & Visualizer:**
+  - Direct integration with Spotify, Apple Music, YouTube Music, Chrome, Edge, and [Lyriic](https://github.com/jeetron1x/lyriic), with live synced lyrics (LRCLIB).
+  - 64-band WASAPI spectrum / orb / dot / pixel visualizers synced to your audio output.
+  - WebP/AVIF/PNG/JPEG artwork decoding & hue-bucket dominant palette extraction that adapts surfaces, scrubbers, and beat-synced glow to each track.
+- **🧰 Built-In Productivity Modules:**
+  - **Quick Controls:** Sleek frosted vertical glass capsule sliders for Brightness and Volume, uniform network/device toggles, and Power mode switcher.
+  - **File Shelf + Phone QR Share:** Drag-and-drop file staging with local LAN QR transfer.
+  - **Web Drawer, Clipboard, Notes & Mini-Apps:** Embedded WebView2 browser, transient memory clipboard history, sticky notes, To-Do, Calculator, Reminders, ICS Calendar meeting countdown, and Pomodoro focus timer.
 - **🚀 Interactive Modern Taskbar:**
-  - Hover pop-out animations and smooth icon toggles.
-  - Special Windows start orb animation.
+  - Hover pop-out animations, smooth icon toggles, Windows start orb effect, and native Wi-Fi/Quick Settings flyout.
   - Seamless native Windows taskbar auto-hiding with fail-safe unhide on exit or crash.
-- **🌤️ Dynamic Animated Widgets:**
-  - Real-time weather detection with dynamic live weather animations.
-  - Minimalist day, date, and clock typography with full custom color wheel picker.
-- **🛡️ Device Security & Privacy:**
-  - Built-in device security and privacy monitoring.
-  - 100% offline, local-only audio processing with zero network telemetry or tracking.
-- **🎮 Zero Gaming & Performance Impact:**
-  - Real-time full-screen game detection automatically suspends background rendering so competitive games run at full FPS uninterrupted.
+- **🌤️ Dynamic Animated Widgets & Gaming Optimization:**
+  - Real-time weather widget, customizable date/time/stats typography, plus zero-hook gaming telemetry strip (`Alt+R`, `Alt+F9`, `Alt+Z` safe) that pauses idle background work during fullscreen games.
 
 ---
 

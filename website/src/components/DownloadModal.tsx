@@ -35,13 +35,13 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         </div>
 
         <p className="text-body-sm text-tertiary mb-6">
-          Official release <strong>v1.0.0</strong> for Windows 10 (2004+) and Windows 11. Hardware-accelerated DirectX composition with sub-millisecond spring dynamics.
+          Official release <strong>v1.1.0</strong> for Windows 10 (2004+) and Windows 11. Hardware-accelerated DirectX composition with sub-millisecond spring dynamics.
         </p>
 
         {/* Primary Download Button */}
         <div className="flex flex-col gap-3 mb-6">
           <a
-            href="https://github.com/jeetron1x/Winland/releases/download/v1.0.0/Winland-Setup.exe"
+            href="https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe"
             className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-secondary text-neutral hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102"
             download
           >

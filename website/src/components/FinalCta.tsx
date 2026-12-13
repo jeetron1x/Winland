@@ -32,7 +32,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-20 text-primary text-caption font-semibold mb-4">
               <WindowsIcon className="w-3.5 h-3.5" />
-              <span>Official Release v1.0.0</span>
+              <span>Official Release v1.1.0</span>
             </div>
             
             <h3 className="font-display font-extrabold text-headline-sm text-secondary mb-3">
@@ -46,7 +46,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
 
           <div>
             <a
-              href="https://github.com/jeetron1x/Winland/releases/download/v1.0.0/Winland-Setup.exe"
+              href="https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe"
               className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-secondary text-neutral hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102 mb-3"
               download
             >
