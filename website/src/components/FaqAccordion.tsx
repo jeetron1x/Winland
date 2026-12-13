@@ -6,30 +6,29 @@ export const FaqAccordion: React.FC = () => {
 
   const faqs = [
     {
-      q: 'Which media players are compatible with Winland?',
-      a: 'Winland hooks directly into Windows System Media Transport Controls (SMTC) and WASAPI loopback. It seamlessly integrates with Spotify, Apple Music, YouTube Music, Chrome, Edge, Firefox, Tidal, and native Lyriic with real-time waveform spectrum and album art extraction.'
+      q: 'Which media players and features work with the Music Island?',
+      a: 'Winland connects directly to Windows System Media Transport Controls (SMTC) and WASAPI loopback. It supports Spotify, Apple Music, YouTube Music, Chrome, Edge, and Lyriic with live LRCLIB synced lyrics, WebP/AVIF/PNG/JPEG artwork decoding, 12-hue palette extraction, and 64-band Spectrum / Orb / Dot / Pixel visualizers.'
     },
     {
-      q: 'Will Winland slow down my PC or reduce gaming FPS?',
-      a: 'No. Winland includes intelligent full-screen game detection. The moment a full-screen 3D DirectX, Vulkan, or OpenGL game is focused, Winland automatically suspends its rendering loops, dropping CPU and GPU consumption to 0.0%.'
+      q: 'Will Winland affect gaming performance or anti-cheat hotkeys?',
+      a: 'No. Winland uses self-contained specular glass without DWM Acrylic background hooks, runs WMI/COM polling off the UI thread, uses zero global keyboard hooks (keeping Alt+R, Alt+F9, and Alt+Z safe), and automatically pauses idle background animations when a fullscreen game is active.'
     },
     {
       q: 'What are the minimum system requirements?',
-      a: 'Windows 10 (version 2004 or later) or Windows 11 on 64-bit architecture (x64). Hardware-accelerated DirectX composition is recommended for 120 FPS high-refresh rate spring dynamics.'
+      a: 'Windows 10 (version 2004 or later) or Windows 11 on 64-bit (x64) hardware with DirectX-capable graphics composition.'
     },
     {
-      q: 'How does the Taskbar auto-hide feature work, and is it reversible?',
-      a: 'Winland uses standard Win32 window-state messaging (`SW_HIDE` / `SW_SHOW`) rather than modifying Explorer system registry keys or patching Windows DLLs. When you exit Winland or toggle the option off, your native Windows taskbar restores immediately with all pins and settings untouched.'
+      q: 'What is included in the v1.1.0 Companion Pets and Hardware HUDs?',
+      a: 'You can pick a sculpted Cat, Dog, or Bunny companion beside the Pin icon and in the resting pill — they react on hover/click and dance to live audio beats. Hardware HUDs animate charging/unplugged states, low battery warnings (<=20% / <=10%), Bluetooth Classic/BLE connections, audio headset switches, USB drives, Wi-Fi SSIDs, Volume OSD, and Caps/Num Lock using your isolated surface theme.'
     },
     {
-      q: 'Is Winland open-source and free to use?',
-      a: 'Yes, Winland is free and open-source under the MIT license. The full repository, issue tracker, and release binaries are hosted transparently on GitHub.'
+      q: 'How do Taskbar auto-hiding and SmartScreen certification work?',
+      a: 'Winland hides the Windows taskbar cleanly using Win32 window-state calls (SW_HIDE) with fail-safe restoration on exit or crash — zero registry edits. Binaries are ReadyToRun compiled and signed by Jeetron1x with Authenticode SHA-256 & RFC3161 DigiCert timestamping; if SmartScreen prompts on first run, click More info -> Run anyway or trust Jeetron1x.cer.'
     }
   ];
 
   return (
     <section id="faq" className="py-24 px-4 max-w-4xl mx-auto">
-      
       <div className="text-center mb-16">
         <span className="text-caption font-mono uppercase tracking-widest text-primary mb-3 inline-block">
           Frequently Answered
@@ -38,7 +37,7 @@ export const FaqAccordion: React.FC = () => {
           Common questions.
         </h2>
         <p className="text-body-md text-tertiary">
-          Real answers about system compatibility, gaming impact, and safety.
+          Real answers about glassmorphism, hardware HUDs, gaming safety, and verification.
         </p>
       </div>
 
@@ -46,14 +45,18 @@ export const FaqAccordion: React.FC = () => {
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div 
+            <div
               key={idx}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="bg-surface border border-border-subtle hover:border-border-strong rounded-2xl p-6 cursor-pointer transition-all"
+              className="liquid-glass-card border border-border-subtle hover:border-border-strong rounded-2xl p-6 cursor-pointer transition-all"
             >
               <div className="flex justify-between items-center gap-4">
                 <h4 className="font-bold text-base text-secondary">{faq.q}</h4>
-                <ChevronDown className={`w-5 h-5 text-primary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-5 h-5 text-primary shrink-0 transition-transform duration-300 ${
+                    isOpen ? 'rotate-180' : ''
+                  }`}
+                />
               </div>
 
               {isOpen && (
@@ -65,7 +68,6 @@ export const FaqAccordion: React.FC = () => {
           );
         })}
       </div>
-
     </section>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, Download, ShieldCheck, Check } from 'lucide-react';
-import { WindowsIcon, GithubIcon } from './SocialIcons';
+import { X, Download, ShieldCheck } from 'lucide-react';
+import { GithubIcon } from './SocialIcons';
 
 interface DownloadModalProps {
   isOpen: boolean;
@@ -11,17 +11,17 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <div 
-        className="bg-surface border border-border-strong rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl"
-        onClick={e => e.stopPropagation()}
+      <div
+        className="liquid-glass-card border border-border-strong rounded-3xl p-6 sm:p-8 max-w-lg w-full relative"
+        onClick={(e) => e.stopPropagation()}
       >
-        <button 
+        <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-surface-2 text-tertiary hover:text-secondary hover:bg-white/10 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full bg-surface-2 text-tertiary hover:text-secondary hover:bg-white/10 transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           <X className="w-4 h-4" />
@@ -35,14 +35,14 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         </div>
 
         <p className="text-body-sm text-tertiary mb-6">
-          Official release <strong>v1.1.0</strong> for Windows 10 (2004+) and Windows 11. Hardware-accelerated DirectX composition with sub-millisecond spring dynamics.
+          Official release <strong>v1.1.0</strong> for Windows 10 (2004+) and Windows 11. Features Liquid Glass themes, sculpted Companion Pets, live Hardware HUDs, Synced Lyrics, and Quick Controls.
         </p>
 
         {/* Primary Download Button */}
         <div className="flex flex-col gap-3 mb-6">
           <a
             href="https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe"
-            className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-secondary text-neutral hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102"
+            className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-secondary text-black hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102"
             download
           >
             <Download className="w-5 h-5" />
@@ -51,12 +51,12 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
 
           <div className="flex gap-3">
             <a
-              href="https://github.com/jeetron1x/Winland/releases/download/v1.0.0/Winland.msix"
+              href="https://github.com/jeetron1x/Winland/releases/latest/download/Jeetron1x.cer"
               className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-2 border border-border-subtle hover:border-border-strong text-secondary text-label-sm font-semibold transition-colors"
               download
             >
-              <WindowsIcon className="w-4 h-4" />
-              <span>MSIX Package</span>
+              <ShieldCheck className="w-4 h-4 text-primary" />
+              <span>Jeetron1x.cer</span>
             </a>
             <a
               href="https://github.com/jeetron1x/Winland/releases/latest"
@@ -64,7 +64,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-2 border border-border-subtle hover:border-border-strong text-secondary text-label-sm font-semibold transition-colors"
             >
-              <span>GitHub Releases ↗</span>
+              <span>Release Notes ↗</span>
             </a>
           </div>
         </div>
@@ -81,11 +81,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
           </div>
           <div className="flex justify-between py-1 text-tertiary">
             <span>Architecture:</span>
-            <span className="text-secondary font-mono">x64 ReadyToRun</span>
+            <span className="text-secondary font-mono">x64 ReadyToRun AOT</span>
           </div>
           <div className="flex justify-between py-1 text-tertiary">
             <span>Digital Signature:</span>
-            <span className="text-emerald-400 font-mono">Authenticode SHA-256</span>
+            <span className="text-emerald-400 font-mono">SHA-256 + RFC3161 DigiCert</span>
           </div>
         </div>
 

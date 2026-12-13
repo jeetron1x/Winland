@@ -3,12 +3,12 @@ import { GithubIcon } from './SocialIcons';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-border-subtle py-12 px-4 max-w-6xl mx-auto">
+    <footer className="border-t border-border-subtle py-12 px-4 max-w-6xl mx-auto relative z-10">
       <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-body-sm text-tertiary">
         <div className="flex items-center gap-3">
           <span className="w-5 h-2.5 rounded-full bg-primary shadow-halo-pink inline-block" />
           <span className="font-display font-bold text-secondary text-base">Winland</span>
-          <span className="text-zinc-600">·</span>
+          <span className="text-tertiary/40">·</span>
           <span>Crafted with precision by <strong>Jeetron1x</strong></span>
         </div>
 
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-8 text-center text-[11px] text-zinc-600">
+      <div className="mt-8 text-center text-[11px] text-tertiary/60">
         Compatible with Windows 10 (2004+) and Windows 11. Winland is an independent open-source project and is not affiliated with Microsoft Corporation.
       </div>
     </footer>

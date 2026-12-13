@@ -6,28 +6,39 @@
 @tailwind utilities;
 
 :root {
-  --neutral: #000000;
-  --surface: #0b0b0d;
-  --surface-2: #18181b;
-  --primary: #fb6e90;
-  --primary-80: #f99ab0;
-  --primary-60: #fbc0cf;
-  --primary-20: #3b1a26;
-  --secondary: #f4f4f5;
-  --on-surface: #f4f4f5;
-  --tertiary: #d4d4d8;
+  --neutral: #06080d;
+  --surface: rgba(17, 19, 25, 0.64);
+  --surface-2: rgba(28, 32, 44, 0.56);
+  --primary: #93c5fd;
+  --primary-80: #bae6fd;
+  --primary-60: #e0f2fe;
+  --primary-20: rgba(147, 197, 253, 0.14);
+  --accent-rgb: 147, 197, 253;
+  --secondary: #f2f5fa;
+  --on-surface: #f2f5fa;
+  --tertiary: #b8c2d4;
   --error: #ff5a67;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(236, 240, 250, 0.10);
+  --border-strong: rgba(236, 240, 250, 0.22);
+  --specular-line: rgba(255, 255, 255, 0.28);
+  --ambient-top: rgba(147, 197, 253, 0.14);
+  --ambient-bottom: rgba(125, 211, 252, 0.08);
+  --halo-shadow: 0 0 36px -4px rgba(147, 197, 253, 0.34);
 }
 
 html {
-  background-color: #000000;
-  color: #f4f4f5;
+  background-color: var(--neutral);
+  color: var(--secondary);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 350ms ease, color 350ms ease;
+}
+
+body {
+  background-color: var(--neutral);
+  color: var(--secondary);
 }
 
 /* Custom scrollbars */
@@ -36,21 +47,61 @@ html {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--neutral);
 }
 ::-webkit-scrollbar-thumb {
-  background: #18181b;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #27272a;
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Glass card frosted effect */
-.bg-surface, .bg-surface-2 {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Liquid Glass specular frosted surface */
+.bg-surface,
+.bg-surface-2,
+.liquid-glass-card {
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.liquid-glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    var(--surface) 28%,
+    var(--surface) 100%
+  );
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 var(--specular-line),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    var(--surface-2) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 8px 28px -8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 var(--specular-line);
+}
+
+/* Fixed atmospheric gradient glow synced to active Winland theme */
+.theme-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(65% 42% at 50% -6%, var(--ambient-top), transparent 70%),
+    radial-gradient(50% 35% at 85% 92%, var(--ambient-bottom), transparent 72%);
+  transition: background 400ms ease;
 }
 
 /* Subtle static noise */
@@ -58,7 +109,7 @@ html {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.02;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   z-index: 1;
 }

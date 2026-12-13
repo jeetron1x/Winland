@@ -10,8 +10,19 @@ interface Particle {
   r: number;
 }
 
-export const ParticleCloak: React.FC = () => {
+interface ParticleCloakProps {
+  particleRgb?: string;
+}
+
+export const ParticleCloak: React.FC<ParticleCloakProps> = ({
+  particleRgb = '220, 232, 250',
+}) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rgbRef = useRef(particleRgb);
+
+  useEffect(() => {
+    rgbRef.current = particleRgb;
+  }, [particleRgb]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,12 +45,12 @@ export const ParticleCloak: React.FC = () => {
       w = window.innerWidth;
       h = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      
+
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Grid step: max(9, min(w, h) / 22) px
@@ -78,8 +89,7 @@ export const ParticleCloak: React.FC = () => {
     };
 
     const onMouseLeave = (e: MouseEvent) => {
-      // Pointer left browser window
-      if (!e.relatedTarget && !e.toElement) {
+      if (!e.relatedTarget) {
         hasEntered = false;
       }
     };
@@ -108,8 +118,6 @@ export const ParticleCloak: React.FC = () => {
     const animate = () => {
       animId = requestAnimationFrame(animate);
 
-      // Before pointer has entered: drift on slow Lissajous so cloak breathes on its own
-      // On touch: keep that drift permanently
       if (!hasEntered || isTouch) {
         const t = performance.now() * 0.001;
         const driftX = w * 0.5 + Math.sin(t * 0.8) * (w * 0.32);
@@ -132,16 +140,15 @@ export const ParticleCloak: React.FC = () => {
 
       const R = 0.34 * Math.min(w, h);
       const len = particles.length;
+      const rgb = rgbRef.current;
 
       for (let i = 0; i < len; i++) {
         const p = particles[i];
 
-        // d = distance from eased pointer
         const dx = p.x - easedPointer.x;
         const dy = p.y - easedPointer.y;
         const d = Math.sqrt(dx * dx + dy * dy);
 
-        // if d < R: push particle directly away from pointer by f along normal
         if (d < R) {
           const f = Math.pow(1 - d / R, 2) * 3.4;
           const dist = d || 0.001;
@@ -149,19 +156,19 @@ export const ParticleCloak: React.FC = () => {
           p.vy += (dy / dist) * f;
         }
 
-        // always pull it home: v += (home - pos) * 0.024
+        // Pull home: v += (home - pos) * 0.024
         p.vx += (p.homeX - p.x) * 0.024;
         p.vy += (p.homeY - p.y) * 0.024;
 
-        // damp: v *= 0.86
+        // Damp: v *= 0.86
         p.vx *= 0.86;
         p.vy *= 0.86;
 
-        // integrate: pos += v
+        // Integrate: pos += v
         p.x += p.vx;
         p.y += p.vy;
 
-        // FADE BY DISPLACEMENT: alpha = max(0, 0.72 - distanceFromHome / 70)
+        // Fade by displacement: alpha = max(0, 0.72 - distanceFromHome / 70)
         const dHomeX = p.x - p.homeX;
         const dHomeY = p.y - p.homeY;
         const distHome = Math.sqrt(dHomeX * dHomeX + dHomeY * dHomeY);
@@ -170,7 +177,7 @@ export const ParticleCloak: React.FC = () => {
         if (alpha > 0.01) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }
