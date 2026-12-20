@@ -1,74 +1,90 @@
-# Winland 🏝️
+# Winland
 
-> **The Next-Generation Dynamic Island & Modern Taskbar for Windows**  
-> *Crafted with precision by [Jeetron1x](https://github.com/jeetron1x)*
+A Dynamic Island and modern taskbar for Windows 10 and Windows 11, built by [Jeetron1x](https://github.com/jeetron1x).
 
-[![Website](https://img.shields.io/badge/Website-winland.cc.cd-00f2fe?style=for-the-badge)](https://winland.cc.cd)
-[![Release](https://img.shields.io/github/v/release/jeetron1x/Winland?color=00f2fe&style=for-the-badge)](https://github.com/jeetron1x/Winland/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue?style=for-the-badge)](https://github.com/jeetron1x/Winland)
-[![Publisher](https://img.shields.io/badge/Publisher-Jeetron1x-blueviolet?style=for-the-badge)](https://github.com/jeetron1x)
-[![Architecture](https://img.shields.io/badge/Arch-x64%20ReadyToRun-success?style=for-the-badge)](https://github.com/jeetron1x/Winland)
-
----
-
-## ⚡ What is Winland?
-
-**Winland** brings a fluid, high-performance **Dynamic Island** and **Interactive Modern Taskbar** experience to Windows 10 and 11. Built with hardware-accelerated DirectX composition, ReadyToRun native compilation, and sub-millisecond spring dynamics, Winland transforms your desktop without sacrificing system performance.
-
-### ✨ Highlights
-
-- **🏝️ Ultra-Fluid Dynamic Island:**
-  - Smooth damped spring physics, interactive frosted pill toolbar, and minimal monochrome aesthetic.
-  - Non-blocking Glassmorphic themes (`Liquid glass`, `Frosted glass`, `Clear glass`, `Pure glass`, `Full glass`, `Smoke glass`), `Pure black`, and `Album cover` surface presets.
-  - Interactive **Companion Pets** (**Zerode**, Cat, Dog, Bunny) beside the Pin icon and in the resting pill — playful reactions on click/hover when idle and beat-synced dancing during music playback.
-  - **Circle-to-Search & AI Assistant:** Draw around anything on screen for instant actions (Ask AI, Search, Copy Text, Translate, Color Picker, Save/Copy image) powered by Zerode AI.
-  - Beat-synced **Underglow** toggleable in Settings, strictly isolated on system alerts so battery/device HUDs keep your chosen theme.
-- **🔋 Live Hardware & Connection HUDs:**
-  - Animated pop-up island alerts for **Charging / Unplugged**, **Low & Critical Battery (≤20% / ≤10%)**, **Bluetooth** connect/disconnect, **Headset / Audio Output** plug/unplug, **USB drives**, **Wi-Fi**, **Volume OSD**, **Caps/Num Lock**, and **Downloads**, with instant preview buttons in Settings.
-- **🎵 Real-Time Music Player, Lyrics & Visualizer:**
-  - Direct integration with Spotify, Apple Music, YouTube Music, Chrome, Edge, and [Lyriic](https://github.com/jeetron1x/lyriic), with live synced lyrics (LRCLIB).
-  - Dedicated GPU-thread (`CanvasAnimatedControl`) 32-band WASAPI spectrum / orb / dot / pixel visualizers running at your display's native refresh rate with 100 Hz low-latency audio capture.
-  - WebP/AVIF/PNG/JPEG artwork decoding & hue-bucket dominant palette extraction that adapts surfaces, scrubbers, and beat-synced glow to each track.
-- **🧰 Built-In Productivity Modules:**
-  - **Quick Controls:** Sleek frosted vertical glass capsule sliders for Brightness and Volume, uniform network/device toggles, and Power mode switcher.
-  - **File Shelf + Phone QR Share:** Drag-and-drop file staging with local LAN QR transfer.
-  - **Web Drawer, Clipboard, Notes & Mini-Apps:** Embedded WebView2 browser, transient memory clipboard history, sticky notes, To-Do, Calculator, Reminders, ICS Calendar meeting countdown, and Pomodoro focus timer.
-- **🚀 Interactive Modern Taskbar:**
-  - Hover pop-out animations, smooth icon toggles, Windows start orb effect, and native Wi-Fi/Quick Settings flyout.
-  - Seamless native Windows taskbar auto-hiding with fail-safe unhide on exit or crash.
-- **🌤️ Dynamic Animated Widgets & Gaming Optimization:**
-  - Real-time weather widget, customizable date/time/stats typography, plus zero-hook gaming telemetry strip (`Alt+R`, `Alt+F9`, `Alt+Z` safe) that pauses idle background work during fullscreen games.
+[![Website](https://img.shields.io/badge/Website-winland.cc.cd-00f2fe?style=flat-square)](https://winland.cc.cd)
+[![Release](https://img.shields.io/github/v/release/jeetron1x/Winland?color=00f2fe&style=flat-square)](https://github.com/jeetron1x/Winland/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue?style=flat-square)](https://github.com/jeetron1x/Winland)
+[![Publisher](https://img.shields.io/badge/Publisher-Jeetron1x-informational?style=flat-square)](https://github.com/jeetron1x)
+[![Architecture](https://img.shields.io/badge/Arch-x64-success?style=flat-square)](https://github.com/jeetron1x/Winland)
 
 ---
 
-## 📥 Installation
+## Overview
 
-Download the official verified installer from [GitHub Releases](https://github.com/jeetron1x/Winland/releases/latest):
+Winland adds a compact, expandable top island, a customizable desktop dock and taskbar, and interactive desktop widgets to Windows. It is built with WinUI 3, Win2D, and DirectX composition to stay responsive during everyday desktop work and fullscreen applications.
 
-1. **[Download Winland-Setup.exe](https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe)**
+---
+
+## Features
+
+### Dynamic Island & Appearance
+- **Expandable Island:** Damped spring open/close transitions, frosted pill navigation toolbar, pinning support, and configurable island or notch placement (left, center, or right).
+- **Themes & Surfaces:** Glassmorphic presets (`Liquid glass`, `Frosted glass`, `Clear glass`, `Pure glass`, `Full glass`, `Smoke glass`, `Ice glass`, `Rose glass`), `Pure black`, and dynamic `Album cover` tinting with adjustable transparency.
+- **Isolated Alert Theming:** System and hardware alerts keep your selected surface theme without bleeding album artwork colors.
+- **Toggleable Underglow:** Centered ambient glow around the island that responds to active audio and can be turned on or off in Settings.
+- **Updated Brand Icon:** Transparent circular icon packaged across the app, taskbar, and installer for clean display on both light and dark backgrounds.
+
+### Zerode AI & Circle-to-Search
+- **Zerode AI Companion:** Built-in AI assistant tab integrated directly inside the expanded island.
+- **Circle-to-Search Overlay:** Draw a freehand lasso or drag a rectangle anywhere on screen to trigger quick actions including Ask AI, Google Search, Copy Text, Translate, Pick Color, Copy Image, and Save PNG.
+- **Companion Pets:** Interactive **Zerode**, Cat, Dog, and Bunny companions in both the resting pill and expanded header, with hover/click reactions when idle and beat-synced movement during playback.
+
+### Media Player, Synced Lyrics & Audio Visualizers
+- **Broad Player Support:** Integrates with Spotify, Apple Music, YouTube Music, Chrome, Edge, and [Lyriic](https://github.com/jeetron1x/lyriic) (with background LevelDB metadata polling off the UI thread).
+- **Dedicated GPU-Thread Visualizers:** Win2D `CanvasAnimatedControl` rendering for both the expanded and minimized visualizers (`Bar`, `Spectrum` orb, `Dot Matrix`, and `Pixels`), automatically paused when hidden.
+- **Low-Latency Audio Analysis:** 32-band spectrum, transient, and spectral-flux onset analysis backed by low-latency WASAPI loopback capture.
+- **Synced Lyrics & Artwork Engine:** Live LRCLIB lyrics, asynchronous WebP/AVIF/PNG/JPEG artwork decoding, dominant palette extraction, and reliable cache resets on track changes.
+- **Interactive Seek Bar:** Choose between `Comet`, `Wave`, and `Glass` progress styles with accurate drag-to-seek scrubbing and floating timestamp tooltips.
+
+### Live Hardware & Connection HUDs
+- **Power & Battery:** Animated alerts for charging, unplugged state, and low/critical battery thresholds.
+- **Devices & Network:** Connect/disconnect notifications for Classic and BLE Bluetooth devices, audio headsets/output switching, portable USB storage, and Wi-Fi SSID changes.
+- **System Indicators:** Volume and mute OSD, Caps Lock and Num Lock state notices, Downloads folder notifications, and microphone-in-use privacy indicator.
+- **Settings Previews:** On-demand preview buttons under **Settings -> HUDs & Gaming** to test each animation.
+
+### Productivity Modules
+- **Quick Controls:** Frosted vertical glass capsule sliders for brightness and volume, device/network toggles, and power mode switching.
+- **File Shelf & LAN Share:** Drag-and-drop staging shelf with local Wi-Fi QR sharing to mobile devices.
+- **Embedded Web Drawer:** Integrated WebView2 panel with pinned sites.
+- **Built-in Utilities:** Transient in-memory clipboard history, sticky notes, To-Do list, calculator, reminders, ICS calendar meeting countdown, Pomodoro focus timer, and color picker.
+
+### Modern Taskbar, Start Menu & Widgets
+- **Custom Taskbar:** Configurable glass dock with hover animations, utility icons, quick settings flyout, and an optional custom Start Menu / Launchpad override.
+- **Safe Native Taskbar Integration:** Optional native Windows taskbar hiding with automatic restoration on exit, uninstall, or crash.
+- **Desktop Widgets & Gaming Strip:** Movable clock, weather, and system-stats widgets, plus a minimal fullscreen telemetry strip and automatic suspension of idle background work in fullscreen apps.
+
+### Installer & Quality-of-Life Improvements (v1.2.0)
+- **Clean Upgrade Installer:** `Winland-Setup.exe` closes running Winland instances, removes legacy executables, updates Start Menu and Desktop shortcuts, and launches the updated build automatically.
+- **Predictable Single-Instance Behavior:** Launching Winland while it is already running opens Settings rather than toggling the Start Menu (`--start-menu` remains supported).
+- **Streamlined Settings:** Updated sidebar layout and improved stability across animation springs and layout transitions.
+
+---
+
+## Installation
+
+Download the latest release from [GitHub Releases](https://github.com/jeetron1x/Winland/releases/latest):
+
+1. [Download Winland-Setup.exe](https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe)
 2. Run `Winland-Setup.exe`.
-3. Follow the one-click installer. Winland will launch automatically and create Start Menu and Desktop shortcuts.
-
-> [!NOTE]  
-> The installer is digitally certified and signed by **Jeetron1x**.
+3. Wait for the installer to complete. Winland installs to `%LOCALAPPDATA%\Programs\Winland` (no administrator privileges required), creates Desktop and Start Menu shortcuts, and starts automatically.
 
 ---
 
-## 🔒 Security & Verification
+## Verification & Uninstall
 
-Winland binaries are compiled with ReadyToRun Ahead-of-Time (AOT) machine code protection with debug symbols stripped, and are signed with Authenticode certification:
-
-- **Verified Publisher:** `Jeetron1x`
-- **Integrity:** Digitally signed with SHA256 & RFC3161 DigiCert timestamping.
-- **Clean Uninstall:** Full uninstall support via Windows Settings > Installed Apps or `%LOCALAPPDATA%\Programs\Winland\Uninstall.exe`.
+- **Publisher:** `Jeetron1x`
+- **Signing:** Authenticode SHA-256 with DigiCert RFC 3161 timestamping (`Jeetron1x.cer` is included with each release)
+- **Uninstall:** Remove Winland via Windows **Settings -> Apps -> Installed apps** or by running `%LOCALAPPDATA%\Programs\Winland\Uninstall.exe --uninstall`.
 
 ---
 
-## 👤 Author
+## Author
 
-**Jeet Kumar Sarkar (Jeetron1x)**  
+**Jeet Kumar Sarkar (Jeetron1x)**
 - GitHub: [@jeetron1x](https://github.com/jeetron1x)
+- Website: [winland.cc.cd](https://winland.cc.cd)
 
 ---
 
-*Copyright © 2026 Jeetron1x. All rights reserved.*
+*Copyright 2026 Jeetron1x. All rights reserved.*
