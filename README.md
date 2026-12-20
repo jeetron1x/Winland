@@ -32,7 +32,7 @@ Winland adds a compact, expandable top island, a customizable desktop dock and t
 
 ### Media Player, Synced Lyrics & Audio Visualizers
 - **Broad Player Support:** Integrates with Spotify, Apple Music, YouTube Music, Chrome, Edge, and [Lyriic](https://github.com/jeetron1x/lyriic) (with background LevelDB metadata polling off the UI thread).
-- **Dedicated GPU-Thread Visualizers:** Win2D `CanvasAnimatedControl` rendering for both the expanded and minimized visualizers (`Bar`, `Spectrum` orb, `Dot Matrix`, and `Pixels`), automatically paused when hidden.
+- **GPU-Composited Visualizers:** Native `Microsoft.UI.Composition` `SpriteVisual` rendering with shared alpha-mask surfaces for both minimized and expanded visualizers (`Bar`, `Dot Matrix`, `Pixels`, and mini `Spectrum` orb), with a transparent Win2D `CanvasControl` for the expanded 3D `Spectrum` orb. Blends directly over album-art gradients and glass surfaces without opaque backgrounds or swap-chain clipping, and pauses automatically when hidden.
 - **Low-Latency Audio Analysis:** 32-band spectrum, transient, and spectral-flux onset analysis backed by low-latency WASAPI loopback capture.
 - **Synced Lyrics & Artwork Engine:** Live LRCLIB lyrics, asynchronous WebP/AVIF/PNG/JPEG artwork decoding, dominant palette extraction, and reliable cache resets on track changes.
 - **Interactive Seek Bar:** Choose between `Comet`, `Wave`, and `Glass` progress styles with accurate drag-to-seek scrubbing and floating timestamp tooltips.
