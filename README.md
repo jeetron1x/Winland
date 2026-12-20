@@ -20,13 +20,14 @@
 - **🏝️ Ultra-Fluid Dynamic Island:**
   - Smooth damped spring physics, interactive frosted pill toolbar, and minimal monochrome aesthetic.
   - Non-blocking Glassmorphic themes (`Liquid glass`, `Frosted glass`, `Clear glass`, `Pure glass`, `Full glass`, `Smoke glass`), `Pure black`, and `Album cover` surface presets.
-  - Interactive **Companion Pets** (Cat, Dog, Bunny) beside the Pin icon — playful reactions on click/hover when idle and beat-synced dancing during music playback.
+  - Interactive **Companion Pets** (**Zerode**, Cat, Dog, Bunny) beside the Pin icon and in the resting pill — playful reactions on click/hover when idle and beat-synced dancing during music playback.
+  - **Circle-to-Search & AI Assistant:** Draw around anything on screen for instant actions (Ask AI, Search, Copy Text, Translate, Color Picker, Save/Copy image) powered by Zerode AI.
   - Beat-synced **Underglow** toggleable in Settings, strictly isolated on system alerts so battery/device HUDs keep your chosen theme.
 - **🔋 Live Hardware & Connection HUDs:**
   - Animated pop-up island alerts for **Charging / Unplugged**, **Low & Critical Battery (≤20% / ≤10%)**, **Bluetooth** connect/disconnect, **Headset / Audio Output** plug/unplug, **USB drives**, **Wi-Fi**, **Volume OSD**, **Caps/Num Lock**, and **Downloads**, with instant preview buttons in Settings.
 - **🎵 Real-Time Music Player, Lyrics & Visualizer:**
   - Direct integration with Spotify, Apple Music, YouTube Music, Chrome, Edge, and [Lyriic](https://github.com/jeetron1x/lyriic), with live synced lyrics (LRCLIB).
-  - 64-band WASAPI spectrum / orb / dot / pixel visualizers synced to your audio output.
+  - Dedicated GPU-thread (`CanvasAnimatedControl`) 32-band WASAPI spectrum / orb / dot / pixel visualizers running at your display's native refresh rate with 100 Hz low-latency audio capture.
   - WebP/AVIF/PNG/JPEG artwork decoding & hue-bucket dominant palette extraction that adapts surfaces, scrubbers, and beat-synced glow to each track.
 - **🧰 Built-In Productivity Modules:**
   - **Quick Controls:** Sleek frosted vertical glass capsule sliders for Brightness and Volume, uniform network/device toggles, and Power mode switcher.
