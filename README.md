@@ -50,7 +50,7 @@ Winland adds a compact, expandable top island, a customizable desktop dock and t
 - **Built-in Utilities:** Transient in-memory clipboard history, sticky notes, To-Do list, calculator, reminders, ICS calendar meeting countdown, Pomodoro focus timer, and color picker.
 
 ### Modern Taskbar, Start Menu & Widgets
-- **Custom Taskbar:** Configurable glass dock with hover animations, utility icons, quick settings flyout, and an optional custom Start Menu / Launchpad override.
+- **Custom Taskbar & Start Menu:** Configurable glass dock with hover animations, utility icons, quick settings flyout, an optional custom Start Menu / Launchpad override, and a live Phone Link companion card beneath Quick Access (device preview, connection/battery status, quick links for Messages/Calls/Photos/Send files, and recent activity synced from Windows Phone Link).
 - **Safe Native Taskbar Integration:** Optional native Windows taskbar hiding with automatic restoration on exit, uninstall, or crash.
 - **Desktop Widgets & Gaming Strip:** Movable clock, weather, and system-stats widgets, plus a minimal fullscreen telemetry strip and automatic suspension of idle background work in fullscreen apps.
 
