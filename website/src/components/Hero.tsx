@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Monitor, Music, Bell, LayoutGrid, Dock } from 'lucide-react';
 import { GithubIcon, WindowsIcon } from './SocialIcons';
 import { WINLAND_THEMES, WinlandThemeId } from '../theme';
+import { useGitHubStars } from '../hooks/useGitHubStars';
 
 interface HeroProps {
   onOpenDownload: () => void;
@@ -14,19 +15,8 @@ export const Hero: React.FC<HeroProps> = ({
   activeThemeId,
   onSelectTheme,
 }) => {
-  const [stars, setStars] = useState<number>(42);
+  const stars = useGitHubStars();
   const [activeShot, setActiveShot] = useState<'desktop' | 'island' | 'notification' | 'widgets' | 'taskbar'>('desktop');
-
-  useEffect(() => {
-    fetch('https://api.github.com/repos/jeetron1x/Winland')
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.stargazers_count === 'number') {
-          setStars(data.stargazers_count);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const screenshots = {
     desktop: {
@@ -80,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
         <button
           onClick={onOpenDownload}
-          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-secondary text-black hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102 cursor-pointer"
+          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-secondary text-black hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-[1.02] cursor-pointer"
         >
           <WindowsIcon className="w-5 h-5" />
           <span>Download Winland Installer</span>
@@ -199,7 +189,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/expanded-island-music.png"
                 alt="Winland Expanded Media Island"
-                className="max-w-full sm:max-w-xl h-auto rounded-2xl border border-white/20 shadow-halo-pink transition-transform duration-300 hover:scale-102"
+                className="max-w-full sm:max-w-xl h-auto rounded-2xl border border-white/20 shadow-halo-pink transition-transform duration-300 hover:scale-[1.02]"
               />
             </div>
           )}

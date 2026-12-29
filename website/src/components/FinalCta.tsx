@@ -1,24 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Download, Star, ExternalLink, ShieldCheck } from 'lucide-react';
 import { GithubIcon, WindowsIcon } from './SocialIcons';
+import { useGitHubStars } from '../hooks/useGitHubStars';
 
 interface FinalCtaProps {
   onOpenDownload: () => void;
 }
 
 export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
-  const [stars, setStars] = useState<number>(42);
-
-  useEffect(() => {
-    fetch('https://api.github.com/repos/jeetron1x/Winland')
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.stargazers_count === 'number') {
-          setStars(data.stargazers_count);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const stars = useGitHubStars();
 
   return (
     <section className="py-24 px-4 max-w-6xl mx-auto">
@@ -45,7 +35,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
           <div>
             <a
               href="https://github.com/jeetron1x/Winland/releases/latest/download/Winland-Setup.exe"
-              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-secondary text-black hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-102 mb-3"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-secondary text-black hover:bg-white text-label-lg font-bold shadow-2xl transition-all hover:scale-[1.02] mb-3"
               download
             >
               <Download className="w-5 h-5" />

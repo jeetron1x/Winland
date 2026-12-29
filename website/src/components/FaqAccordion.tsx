@@ -44,25 +44,43 @@ export const FaqAccordion: React.FC = () => {
       <div className="flex flex-col gap-3">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
+          const buttonId = `winland-faq-trigger-${idx}`;
+          const panelId = `winland-faq-panel-${idx}`;
           return (
             <div
-              key={idx}
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="liquid-glass-card border border-border-subtle hover:border-border-strong rounded-2xl p-6 cursor-pointer transition-all"
+              key={faq.q}
+              className="liquid-glass-card border border-border-subtle hover:border-border-strong rounded-2xl transition-all"
             >
-              <div className="flex justify-between items-center gap-4">
-                <h4 className="font-bold text-base text-secondary">{faq.q}</h4>
-                <ChevronDown
-                  className={`w-5 h-5 text-primary shrink-0 transition-transform duration-300 ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </div>
+              <h4>
+                <button
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full flex justify-between items-center gap-4 p-6 text-left cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="font-bold text-base text-secondary">{faq.q}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-5 h-5 text-primary shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              </h4>
 
               {isOpen && (
-                <p className="text-body-sm text-tertiary mt-3 leading-relaxed pt-2 border-t border-border-subtle">
-                  {faq.a}
-                </p>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="px-6 pb-6"
+                >
+                  <p className="text-body-sm text-tertiary leading-relaxed pt-2 border-t border-border-subtle">
+                    {faq.a}
+                  </p>
+                </div>
               )}
             </div>
           );
