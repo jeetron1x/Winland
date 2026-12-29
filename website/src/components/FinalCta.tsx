@@ -20,7 +20,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-20 border border-primary/25 text-primary text-caption font-semibold mb-4">
               <WindowsIcon className="w-3.5 h-3.5" />
-              <span>Official Release v1.1.0</span>
+              <span>Official Release v1.2.0</span>
             </div>
 
             <h3 className="font-display font-extrabold text-headline-sm text-secondary mb-3">
