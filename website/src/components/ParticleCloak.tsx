@@ -19,9 +19,11 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rgbRef = useRef(particleRgb);
+  const drawStaticRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     rgbRef.current = particleRgb;
+    drawStaticRef.current?.();
   }, [particleRgb]);
 
   useEffect(() => {
@@ -31,10 +33,11 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let particles: Particle[] = [];
     let w = 0;
     let h = 0;
-    let animId: number;
+    let animId: number | null = null;
 
     const targetPointer = { x: 0, y: 0 };
     const easedPointer = { x: 0, y: 0 };
@@ -80,6 +83,33 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
     };
 
     resize();
+
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, w, h);
+      const rgb = rgbRef.current;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.beginPath();
+        ctx.arc(p.homeX, p.homeY, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, 0.35)`;
+        ctx.fill();
+      }
+    };
+
+    if (prefersReducedMotion) {
+      drawStaticRef.current = drawStatic;
+      drawStatic();
+      const onReducedResize = () => {
+        resize();
+        drawStatic();
+      };
+      window.addEventListener('resize', onReducedResize);
+      return () => {
+        drawStaticRef.current = null;
+        window.removeEventListener('resize', onReducedResize);
+      };
+    }
+
     window.addEventListener('resize', resize);
 
     const onMouseMove = (e: MouseEvent) => {
@@ -186,7 +216,7 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
     animate();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseleave', onMouseLeave);

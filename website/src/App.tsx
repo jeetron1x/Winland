@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,6 +22,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const App: React.FC = () => {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
+  const backgroundRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = backgroundRef.current;
+    if (!node) return;
+    node.inert = isDownloadOpen;
+  }, [isDownloadOpen]);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis || !isDownloadOpen) return;
+
+    const wasStopped = lenis.isStopped;
+    lenis.stop();
+    return () => {
+      if (!wasStopped && lenisRef.current === lenis) {
+        lenis.start();
+      }
+    };
+  }, [isDownloadOpen]);
   const [activeThemeId, setActiveThemeId] = useState<WinlandThemeId>(() => {
     try {
       const saved = localStorage.getItem('winland_theme') as WinlandThemeId | null;
@@ -58,6 +79,7 @@ export const App: React.FC = () => {
       duration: 1.2,
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -70,6 +92,7 @@ export const App: React.FC = () => {
 
     return () => {
       gsap.ticker.remove(tickerCallback);
+      lenisRef.current = null;
       lenis.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
@@ -77,6 +100,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-neutral text-secondary font-sans selection:bg-primary-20 selection:text-primary-80 flex flex-col relative overflow-x-hidden">
+      <div ref={backgroundRef} className="flex flex-col flex-1 relative">
       {/* Ambient Liquid Glass Atmosphere */}
       <div className="theme-atmosphere" aria-hidden="true" />
 
@@ -129,6 +153,7 @@ export const App: React.FC = () => {
 
       {/* 10. Minimalist Footer */}
       <Footer />
+      </div>
 
       {/* 11. Direct Download Modal */}
       <DownloadModal

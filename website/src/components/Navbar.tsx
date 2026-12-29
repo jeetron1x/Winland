@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Download, Menu, X, Palette, Check } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { WINLAND_THEMES, WinlandThemeId } from '../theme';
+import { useGitHubStars } from '../hooks/useGitHubStars';
 
 interface NavbarProps {
   onOpenDownload: () => void;
@@ -14,23 +15,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeThemeId,
   onSelectTheme,
 }) => {
-  const [stars, setStars] = useState<number>(42);
+  const stars = useGitHubStars();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
   const activeTheme = WINLAND_THEMES.find((t) => t.id === activeThemeId) || WINLAND_THEMES[0];
-
-  useEffect(() => {
-    fetch('https://api.github.com/repos/jeetron1x/Winland')
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.stargazers_count === 'number') {
-          setStars(data.stargazers_count);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -38,8 +31,29 @@ export const Navbar: React.FC<NavbarProps> = ({
         setThemeOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const active = document.activeElement;
+        if (popoverRef.current?.contains(active)) {
+          setThemeOpen(false);
+          themeTriggerRef.current?.focus();
+        } else {
+          setThemeOpen(false);
+        }
+        if (mobileDrawerRef.current?.contains(active)) {
+          setMobileMenuOpen(false);
+          mobileTriggerRef.current?.focus();
+        } else {
+          setMobileMenuOpen(false);
+        }
+      }
+    };
     document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   return (
@@ -68,7 +82,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Live Surface Theme Selector */}
           <div className="relative" ref={popoverRef}>
             <button
+              ref={themeTriggerRef}
+              type="button"
               onClick={() => setThemeOpen(!themeOpen)}
+              aria-expanded={themeOpen}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-2 border border-border-subtle hover:border-border-strong text-secondary text-label-sm font-medium transition-all cursor-pointer"
               title="Switch Winland surface theme"
             >
@@ -141,8 +158,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Download Installer Button */}
           <button
+            type="button"
             onClick={onOpenDownload}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary text-black hover:bg-white text-label-sm font-bold shadow-lg transition-all hover:scale-102 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary text-black hover:bg-white text-label-sm font-bold shadow-lg transition-all hover:scale-[1.02] cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Download</span>
@@ -150,7 +168,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile hamburger */}
           <button
+            ref={mobileTriggerRef}
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden p-1.5 text-tertiary hover:text-secondary rounded-lg cursor-pointer"
             aria-label="Toggle navigation menu"
           >
@@ -161,7 +182,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 liquid-glass-card border border-border-strong rounded-2xl p-4 flex flex-col gap-2.5 shadow-2xl">
+        <div
+          ref={mobileDrawerRef}
+          className="lg:hidden mt-2 liquid-glass-card border border-border-strong rounded-2xl p-4 flex flex-col gap-2.5 shadow-2xl"
+        >
           <a
             href="#island"
             onClick={() => setMobileMenuOpen(false)}
