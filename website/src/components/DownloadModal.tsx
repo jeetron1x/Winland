@@ -98,7 +98,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         </div>
 
         <p className="text-body-sm text-tertiary mb-6">
-          Official release <strong>v1.1.0</strong> for Windows 10 (2004+) and Windows 11. Features Liquid Glass themes, sculpted Companion Pets, live Hardware HUDs, Synced Lyrics, and Quick Controls.
+          Official release <strong>v1.2.0</strong> for Windows 10 (2004+) and Windows 11. Features Zerode AI, Circle-to-Search, GPU-threaded visualizers, Liquid Glass themes, Companion Pets, live Hardware HUDs, and Synced Lyrics.
         </p>
 
         {/* Primary Download Button */}

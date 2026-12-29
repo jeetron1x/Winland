@@ -14,10 +14,10 @@ export const TopBanner: React.FC<TopBannerProps> = ({ onOpenDownload }) => {
       <div className="flex items-center gap-2 flex-wrap justify-center">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-20 border border-primary/25 text-primary text-caption font-semibold">
           <Sparkles className="w-3 h-3 text-primary animate-pulse" />
-          v1.1.0 Live
+          v1.2.0 Live
         </span>
         <span className="text-secondary font-medium">
-          Glassmorphism, Companion Pets & Live Hardware HUDs for Windows 10 & 11
+          Zerode AI, Circle-to-Search & GPU-Threaded Visualizers for Windows 10 & 11
         </span>
         <span className="hidden sm:inline text-tertiary">·</span>
         <button
