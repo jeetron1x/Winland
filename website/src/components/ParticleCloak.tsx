@@ -19,9 +19,11 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rgbRef = useRef(particleRgb);
+  const drawStaticRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     rgbRef.current = particleRgb;
+    drawStaticRef.current?.();
   }, [particleRgb]);
 
   useEffect(() => {
@@ -95,6 +97,7 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
     };
 
     if (prefersReducedMotion) {
+      drawStaticRef.current = drawStatic;
       drawStatic();
       const onReducedResize = () => {
         resize();
@@ -102,6 +105,7 @@ export const ParticleCloak: React.FC<ParticleCloakProps> = ({
       };
       window.addEventListener('resize', onReducedResize);
       return () => {
+        drawStaticRef.current = null;
         window.removeEventListener('resize', onReducedResize);
       };
     }

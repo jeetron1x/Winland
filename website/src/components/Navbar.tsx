@@ -19,6 +19,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
   const activeTheme = WINLAND_THEMES.find((t) => t.id === activeThemeId) || WINLAND_THEMES[0];
 
@@ -30,8 +33,19 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setThemeOpen(false);
-        setMobileMenuOpen(false);
+        const active = document.activeElement;
+        if (popoverRef.current?.contains(active)) {
+          setThemeOpen(false);
+          themeTriggerRef.current?.focus();
+        } else {
+          setThemeOpen(false);
+        }
+        if (mobileDrawerRef.current?.contains(active)) {
+          setMobileMenuOpen(false);
+          mobileTriggerRef.current?.focus();
+        } else {
+          setMobileMenuOpen(false);
+        }
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -68,9 +82,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Live Surface Theme Selector */}
           <div className="relative" ref={popoverRef}>
             <button
+              ref={themeTriggerRef}
               type="button"
               onClick={() => setThemeOpen(!themeOpen)}
-              aria-haspopup="menu"
               aria-expanded={themeOpen}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-2 border border-border-subtle hover:border-border-strong text-secondary text-label-sm font-medium transition-all cursor-pointer"
               title="Switch Winland surface theme"
@@ -154,6 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile hamburger */}
           <button
+            ref={mobileTriggerRef}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
@@ -167,7 +182,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 liquid-glass-card border border-border-strong rounded-2xl p-4 flex flex-col gap-2.5 shadow-2xl">
+        <div
+          ref={mobileDrawerRef}
+          className="lg:hidden mt-2 liquid-glass-card border border-border-strong rounded-2xl p-4 flex flex-col gap-2.5 shadow-2xl"
+        >
           <a
             href="#island"
             onClick={() => setMobileMenuOpen(false)}
