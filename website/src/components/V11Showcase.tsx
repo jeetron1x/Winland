@@ -200,6 +200,8 @@ export const V11Showcase: React.FC = () => {
               return (
                 <button
                   key={item.id}
+                  type="button"
+                  aria-pressed={active}
                   onClick={() => setActiveHud(item.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
                     active
@@ -236,6 +238,7 @@ export const V11Showcase: React.FC = () => {
           {/* Interactive Pet Pill Demo */}
           <div className="rounded-2xl bg-black/65 border border-border-subtle p-5 mb-5 flex flex-col items-center justify-center">
             <button
+              type="button"
               onClick={() => setPetHeartCount((c) => c + 1)}
               className="group relative inline-flex items-center gap-4 px-6 py-3.5 rounded-full bg-black/95 border border-white/15 hover:border-white/30 transition-all cursor-pointer shadow-2xl"
               title="Click pet to trigger reaction"
@@ -320,6 +323,8 @@ export const V11Showcase: React.FC = () => {
               {(['cat', 'dog', 'bunny'] as PetSpecies[]).map((sp) => (
                 <button
                   key={sp}
+                  type="button"
+                  aria-pressed={pet === sp}
                   onClick={() => setPet(sp)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition-all cursor-pointer border ${
                     pet === sp
@@ -333,6 +338,8 @@ export const V11Showcase: React.FC = () => {
             </div>
 
             <button
+              type="button"
+              aria-pressed={petDancing}
               onClick={() => setPetDancing(!petDancing)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                 petDancing
